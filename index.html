@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DarkWorld 3.0</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: #0f0;
+      font-family: monospace;
+      overflow-x: hidden;
+    }
+    .centered {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 1.2em;
+      background: black;
+      border: 2px solid #0f0;
+      color: #0f0;
+      margin-top: 10px;
+    }
+    .hidden { display: none; }
+    .file-list, .file-content, .chat, .downloads {
+      border: 1px solid #0f0;
+      padding: 10px;
+      margin: 10px;
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .file { cursor: pointer; text-decoration: underline; }
+    .chat { height: 200px; overflow-y: auto; }
+    .chat-input { width: calc(100% - 20px); }
+    .download-btn { color: cyan; cursor: pointer; text-decoration: underline; }
+    .alert-screen {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: red; color: white;
+      font-size: 2em;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      z-index: 9999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="centered" id="loginScreen">
+  <h1>Enter DarkWorld Access Code</h1>
+  <input type="text" id="accessCode" placeholder="Access Code">
+  <button onclick="verifyCode()">Enter</button>
+</div>
+
+<div class="centered hidden" id="usernameScreen">
+  <h1>Enter Username</h1>
+  <input type="text" id="usernameInput" placeholder="Username">
+  <button onclick="enterDarkWorld()">Proceed</button>
+</div>
+
+<div class="hidden" id="mainContent">
+  <h1>🕶️ Welcome to DarkWorld 🕶️</h1>
+
+  <div class="downloads">
+    <h2>Fake Downloads</h2>
+    <div class="download-btn" onclick="fakeDownload('Assassination_Contracts.pdf')">Download Assassination Contracts</div>
+    <div class="download-btn" onclick="fakeDownload('CIA_UFO_Reports.zip')">Download CIA UFO Reports</div>
+    <div class="download-btn" onclick="fakeDownload('BlackMarket_Organs.docx')">Download Black Market Organs</div>
+  </div>
+
+  <div class="file-list">
+    <h2>Secret Files</h2>
+    <div class="file" onclick="showFile('file1')">Hidden Bitcoin Wallets</div>
+    <div class="file" onclick="showFile('file2')">Murder Theories</div>
+    <div class="file" onclick="showFile('file3')">Drug Trafficking Routes</div>
+  </div>
+  <div class="file-content" id="fileContent"></div>
+
+  <div class="chat" id="chatBox">
+    <p><em>Welcome to DarkWorld Chat. Type carefully...</em></p>
+  </div>
+  <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="sendMessage(event)">
+</div>
+
+<div class="alert-screen" id="alertScreen">
+  🚨 HACK ALERT 🚨<br>
+  Your Device is being HACKED!<br>
+  Sending data to unknown server...<br><br>
+  <button onclick="closeAlert()">Abort Hack</button>
+</div>
+
+<script>
+  function verifyCode() {
+    const code = document.getElementById('accessCode').value.trim().toLowerCase();
+    if (code === 'darkworld') {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('usernameScreen').classList.remove('hidden');
+    } else {
+      alert('ACCESS DENIED. Your location is being traced...');
+      document.body.innerHTML = '<h1 style=\"color:red; text-align:center; margin-top:20%;\">TRACE INITIATED... Authorities alerted 🚨</h1>';
+    }
+  }
+
+  let username = '';
+  function enterDarkWorld() {
+    username = document.getElementById('usernameInput').value.trim();
+    if (username === '') {
+      alert('Enter a valid username');
+      return;
+    }
+    document.getElementById('usernameScreen').classList.add('hidden');
+    document.getElementById('mainContent').classList.remove('hidden');
+  }
+
+  function showFile(fileName) {
+    const files = {
+      'file1': 'Wallet 1: 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa\nWallet 2: 3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy',
+      'file2': 'Theory A: Politician Setup\nTheory B: Government Distraction\nTheory C: Deep Web Cult Ritual',
+      'file3': 'Route 1: Columbia -> Panama -> Miami\nRoute 2: Myanmar -> India -> Europe'
+    };
+    document.getElementById('fileContent').textContent = files[fileName] || 'File not found.';
+  }
+
+  function sendMessage(event) {
+    if (event.key === 'Enter') {
+      const msg = document.getElementById('chatInput').value.trim();
+      if (msg !== '') {
+        const chatBox = document.getElementById('chatBox');
+        const userMsg = document.createElement('p');
+        userMsg.innerHTML = `<strong>${username}:</strong> ${msg}`;
+        chatBox.appendChild(userMsg);
+        document.getElementById('chatInput').value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+        
+        // Fake Bot Reply
+        setTimeout(() => {
+          const botMsg = document.createElement('p');
+          botMsg.innerHTML = `<strong>ShadowBot:</strong> Message received. Proceed cautiously.`;
+          chatBox.appendChild(botMsg);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }, 1500);
+      }
+    }
+  }
+
+  function fakeDownload(fileName) {
+    alert(`Downloading ${fileName}...`);
+    setTimeout(() => {
+      document.getElementById('alertScreen').style.display = 'flex';
+    }, 2000);
+  }
+
+  function closeAlert() {
+    document.getElementById('alertScreen').style.display = 'none';
+    alert('Malware Blocked. Authorities notified.');
+  }
+</script>
+
+</body>
+</html>
